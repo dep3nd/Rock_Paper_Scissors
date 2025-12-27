@@ -1,5 +1,3 @@
-let userChoice = prompt("Welcome! Type one choice between rock, paper or scissors please.");
-
 function getComputerChoice() {
     let randomN = Math.floor(Math.random() * 3);
     if (randomN === 0) {
@@ -14,5 +12,10 @@ function getComputerChoice() {
     
 }
 
+function getHumanChoice(){
+    let userChoice = prompt("Type one choice between rock, paper or scissors please.");
+    return userChoice;
+}
+
 console.log(getComputerChoice());
-console.log(userChoice);
+console.log(getHumanChoice());
