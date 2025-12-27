@@ -1,5 +1,4 @@
-let humanScore = 0, computerScore = 0;
-
+let humanScore = 0, computerScore = 0, round = 5;
 
 function getComputerChoice() {
     let randomN = Math.floor(Math.random() * 3);
@@ -15,7 +14,7 @@ function getComputerChoice() {
 }
 
 function getHumanChoice(){
-    let userChoice = prompt("Type one choice between rock, paper or scissors please.");
+    let userChoice = window.prompt(`5 Round Game. Type one choice between rock, paper or scissors. Rounds left: ${round}`);
     return userChoice.toLowerCase();
 }
 
@@ -53,10 +52,32 @@ function playRound(humanChoice, computerChoice){
 
 }
 
-let humanSelection = getHumanChoice();
-let computerSelection = getComputerChoice();
+function playGame(){
 
-playRound(humanSelection, computerSelection);
-console.log(computerSelection);
-console.log(humanSelection);
-console.log(humanScore, computerScore);
+    for (let i = 0; i < 5; i++) {
+    let humanSelection = getHumanChoice();
+    let computerSelection = getComputerChoice();
+    playRound(humanSelection, computerSelection);
+    round--;
+    console.log("You Chose: " + humanSelection);
+    console.log("Computer Chose: " + computerSelection);
+    console.log("Your points: " + humanScore + " and Computers points: " + computerScore);
+    console.log(" ");
+    }
+
+    if (humanScore > computerScore){
+        console.log(`YOU ARE THE WINNER! Your score: ${humanScore} beats computers score: ${computerScore}`);
+        console.log(" ");
+    }
+    else if(humanScore === computerScore){
+        console.log(`You tied my friend. Your score: ${humanScore} matches computers score: ${computerScore}. Even Stevens!`);
+        console.log(" ");
+    }
+    else {
+        console.log(`You lost my friend. Your score: ${humanScore} loses against computers score: ${computerScore}. Better luck next time!`);
+        console.log(" ");
+    }
+    round = 5;
+}
+
+playGame();
